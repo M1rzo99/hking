@@ -1,4 +1,39 @@
 {
-  "app": { "name": "Hiking" },
-  "difficulty": { "easy": "Easy", "medium": "Medium", "hard": "Hard" }
+  "app": {
+    "name": "Hiking"
+  },
+  "difficulty": {
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Hard"
+  },
+  "track": {
+    "title": "Tech test: offline map and GPS",
+    "start": "Start recording",
+    "resume": "Resume recording",
+    "stop": "Stop recording",
+    "here": "My location",
+    "fix": "Open settings",
+    "error": "Error",
+    "mapFailed": "The map could not be opened",
+    "interrupted": "Recording was interrupted. Earlier points are saved.",
+    "time": "Time",
+    "points": "Saved points",
+    "lastPoint": "Since last point",
+    "maxGap": "Longest gap",
+    "maxDelay": "Longest save delay",
+    "accuracy": "Accuracy",
+    "battery": "Battery",
+    "notificationTitle": "Recording your hike",
+    "notificationBody": "Your location is recorded even with the screen off",
+    "phoneOnly": "This screen only works on a phone",
+    "problems": {
+      "locationOff": "Location is turned off on this phone",
+      "permission": "Location permission is needed",
+      "precise": "Precise location permission is needed",
+      "notifications": "Notifications are off, so the recording notice is hidden",
+      "batteryOptimization": "Battery optimization may interrupt recording",
+      "powerSaver": "Power saving mode may interrupt GPS"
+    }
+  }
 }

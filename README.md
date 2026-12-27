@@ -61,11 +61,27 @@ Web, http://localhost:3000 :
 npm run dev -w web
 ```
 
-Telefon ilovasi (Expo Go'da emas). Birinchi marta, telefon USB orqali ulangan holda:
+Android uchun terminalda Java va SDK joyini ko'rsating:
+
+```sh
+export JAVA_HOME=~/.local/jdk-17/Contents/Home ANDROID_HOME=~/Library/Android/sdk
+```
+
+Telefon bo'lmasa, virtual telefonni yoqing: `$ANDROID_HOME/emulator/emulator -avd hiking-test`,
+keyin pastdagi buyruqlarni `--device` siz bering.
+
+Telefon ilovasi (Expo Go'da emas), telefon USB orqali ulangan holda. Ish paytida:
 
 ```sh
 cd mobile && npx expo run:android --device
 cd mobile && npx expo run:ios --device
+```
+
+Tashqarida va samolyot rejimida sinash uchun kompyutersiz ishlaydigan nusxa kerak:
+
+```sh
+cd mobile && npx expo run:android --device --variant release
+cd mobile && npx expo run:ios --device --configuration Release
 ```
 
 Keyingi safar shu yetadi: `npm start -w mobile`.
@@ -80,6 +96,12 @@ cd data && uv run python -m hiking_data.build
 
 Natija `data/packages/soyosan/` da: GeoJSON qatlamlar, `map.pmtiles`, `manifest.json` va tekshiruv
 hisoboti `report.md`. OSM va balandlikni qayta yuklash uchun oxiriga `--refresh` qo'shing.
+
+Paket o'zgarsa, uni shrift va belgilar bilan ilovaga joylash:
+
+```sh
+cd data && uv run python -m hiking_data.mobile_assets
+```
 
 ## Testlar
 
