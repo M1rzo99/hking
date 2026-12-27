@@ -1,0 +1,105 @@
+{
+  "id": "soyosan",
+  "name": "소요산",
+  "version": "0.1.0",
+  "created": "2026-12-27T07:21:50+00:00",
+  "bbox": [
+    127.06,
+    37.93,
+    127.12,
+    37.97
+  ],
+  "attribution": "© OpenStreetMap",
+  "sources": [
+    {
+      "id": "osm",
+      "name": "OpenStreetMap",
+      "license": "ODbL 1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-27T07:17:06Z",
+      "attribution": "© OpenStreetMap"
+    },
+    {
+      "id": "gpx",
+      "name": "한국등산트레킹지원센터 산림청 100대명산",
+      "license": "이용허락범위 제한 없음",
+      "url": "https://www.data.go.kr/data/15098177/fileData.do",
+      "date": "2022-01-12",
+      "files": [
+        "소요산_0000000001.gpx",
+        "소요산_0000000002.gpx",
+        "소요산_0000000004.gpx",
+        "소요산_0000000006.gpx"
+      ]
+    },
+    {
+      "id": "elevation",
+      "name": "Copernicus DEM GLO-30",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N37_00_E127_00_DEM/Copernicus_DSM_COG_10_N37_00_E127_00_DEM.tif",
+      "attribution": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved"
+    }
+  ],
+  "files": [
+    {
+      "path": "board_points.geojson",
+      "bytes": 3728,
+      "sha256": "5c0b4492b9061b8bd1cc02ee580485a3b11122f433f117288bbbbed2b2dafbed"
+    },
+    {
+      "path": "courses.geojson",
+      "bytes": 31063,
+      "sha256": "ebbd6362bf407d53e9dceb22f73b3da31c62c9c40765d1dfe7fd593b9e0159ab"
+    },
+    {
+      "path": "facilities.geojson",
+      "bytes": 1393,
+      "sha256": "c22083ad0404c81f32233cb5cf3388d5d6ea5af9a05120b0500e75c3cd7613ba"
+    },
+    {
+      "path": "gpx_points.geojson",
+      "bytes": 14532,
+      "sha256": "16ae60520cac491e42de0167decd5b3386fdca7bfc92404f2b889a96cee7d65c"
+    },
+    {
+      "path": "gpx_routes.geojson",
+      "bytes": 43470,
+      "sha256": "9e40f1c44aca435b742da6d0c2976b86158dc5c8909098fec84a201f2e612af4"
+    },
+    {
+      "path": "junctions.geojson",
+      "bytes": 8231,
+      "sha256": "03090611e166b138f47727e94c1df3185d43e065f61b9d50d9dc1eda90399551"
+    },
+    {
+      "path": "map.pmtiles",
+      "bytes": 82887,
+      "sha256": "ad730f9bc88f2368927ac9dc4c8e7327a4881e48d3a16084f194055c6d7479d3"
+    },
+    {
+      "path": "peaks.geojson",
+      "bytes": 1577,
+      "sha256": "a96582c449455b3b5087b3753608e9d92656b7e2daa5f874437e68c1f6835bb2"
+    },
+    {
+      "path": "roads.geojson",
+      "bytes": 64325,
+      "sha256": "c6427eeb04ea528832647ee03d9c444cb701da75972cf521def2f246c4b98d1d"
+    },
+    {
+      "path": "trails.geojson",
+      "bytes": 71386,
+      "sha256": "8de7e816575963bb5fa7d75f051e036bc03bb3b0bc25efe56bbb9083e577c8d8"
+    },
+    {
+      "path": "waterways.geojson",
+      "bytes": 1906,
+      "sha256": "db42ee6c72742b31b370ccac41d2f994b4f7c82f23f311788e5cc8ab17f8a88f"
+    }
+  ],
+  "unresolved": [
+    "선녀탕: OSM'da ham, GPX'da ham yo'q",
+    "easy: 하백운대–선녀탕–자재암 chizildi (중백운대, 선녀탕 하산로, 선녀탕입구 orqali), lekin 선녀탕 nuqtasining aniq o'rni noma'lum",
+    "medium: 칼바위–선녀탕–자재암 chizildi (선녀탕입구 하산로 (위), 갈림길, 선녀탕입구 orqali), lekin 선녀탕 nuqtasining aniq o'rni noma'lum",
+    "Taxtada bor, OSM'da yo'q: 하백운대–중백운대 orasidan 선녀탕 yo'liga tushadigan qisqa sariq yo'l"
+  ]
+}

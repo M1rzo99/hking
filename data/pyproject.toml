@@ -9,6 +9,9 @@ requires-python = ">=3.12"
 dependencies = [
   "geopandas==1.2.1",
   "gpxpy==1.6.2",
+  "mapbox-vector-tile==2.3.0",
+  "networkx==3.7",
+  "pmtiles==3.8.2",
   "rasterio==1.5.2",
 ]
 

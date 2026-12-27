@@ -42,3 +42,6 @@ next-env.d.ts
 .kotlin/
 /coverage/
 .vercel
+
+# Yuklangan OSM va balandlik nusxasi
+/data/cache/

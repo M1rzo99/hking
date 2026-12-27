@@ -70,6 +70,17 @@ cd mobile && npx expo run:ios --device
 
 Keyingi safar shu yetadi: `npm start -w mobile`.
 
+## Tog' paketi
+
+`data/raw/` ga [산림청 100대명산](https://www.data.go.kr/data/15098177/fileData.do) zip faylini qo'ying, keyin:
+
+```sh
+cd data && uv run python -m hiking_data.build
+```
+
+Natija `data/packages/soyosan/` da: GeoJSON qatlamlar, `map.pmtiles`, `manifest.json` va tekshiruv
+hisoboti `report.md`. OSM va balandlikni qayta yuklash uchun oxiriga `--refresh` qo'shing.
+
 ## Testlar
 
 ```sh
