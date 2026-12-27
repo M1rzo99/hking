@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hiking-data"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "geopandas==1.2.1",
+  "gpxpy==1.6.2",
+  "rasterio==1.5.2",
+]
+
+[dependency-groups]
+dev = ["pytest==9.2.0"]
+
+[tool.setuptools]
+packages = ["hiking_data"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

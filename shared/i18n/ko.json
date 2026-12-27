@@ -1,0 +1,4 @@
+{
+  "app": { "name": "등산" },
+  "difficulty": { "easy": "쉬움", "medium": "보통", "hard": "어려움" }
+}

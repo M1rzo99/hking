@@ -1,0 +1,20 @@
+{
+  "name": "hiking",
+  "private": true,
+  "workspaces": [
+    "shared",
+    "mobile",
+    "web"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n server,web,mobile \"npm:dev:server\" \"npm:dev:web\" \"npm:dev:mobile\"",
+    "dev:server": "cd server && uv run uvicorn app.main:app --reload --port 8000",
+    "dev:web": "npm run dev -w web -- -p 3000",
+    "dev:mobile": "npm run web -w mobile",
+    "test": "npm test --workspaces",
+    "typecheck": "npm run typecheck -w mobile && npm run typecheck -w web"
+  },
+  "devDependencies": {
+    "concurrently": "10.1.0"
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "app": { "name": "Hiking" },
+  "difficulty": { "easy": "Easy", "medium": "Medium", "hard": "Hard" }
+}

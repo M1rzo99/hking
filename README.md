@@ -1,0 +1,86 @@
+# Hiking
+
+Koreyadagi tog'larga chiqish ilovasi: telefon va web, koreys va ingliz tillarida.
+
+| Papka | Nima |
+| --- | --- |
+| `server/` | FastAPI server |
+| `data/` | tog' ma'lumotlarini tayyorlaydigan Python skriptlar |
+| `mobile/` | telefon ilovasi (Expo development build) |
+| `web/` | sayt (Next.js) |
+| `shared/` | ranglar, tarjimalar (`i18n/ko.json`, `i18n/en.json`), umumiy turlar |
+
+## Kerakli dasturlar
+
+- Node.js 26 LTS
+- [uv](https://docs.astral.sh/uv/) (Python 3.13 ni o'zi yuklaydi)
+- Android uchun Android Studio, iPhone uchun Xcode
+
+## O'rnatish
+
+Loyihaning asosiy papkasida:
+
+```sh
+npm install
+(cd server && uv sync)
+(cd data && uv sync)
+```
+
+`npm install` faqat asosiy papkada bajariladi, `mobile/` va `web/` uchun alohida kerak emas.
+
+## Ishga tushirish
+
+Har buyruq loyihaning asosiy papkasidan beriladi.
+
+Hammasini birga yoqish (to'xtatish: Ctrl+C):
+
+```sh
+npm run dev
+```
+
+| Nima | Havola |
+| --- | --- |
+| Server | http://localhost:8000/health |
+| Web | http://localhost:3000 |
+| Telefon ilovasi, brauzerda | http://localhost:8081 |
+
+Havolalar faqat shu buyruq ishlab turganda ochiladi. Brauzerdagi ilova faqat ko'rinishni
+tekshirish uchun: GPS, oflayn xarita va fon rejimi telefonda sinaladi.
+
+Alohida yoqish:
+
+Server, http://localhost:8000/health :
+
+```sh
+cd server && uv run uvicorn app.main:app --reload
+```
+
+Web, http://localhost:3000 :
+
+```sh
+npm run dev -w web
+```
+
+Telefon ilovasi (Expo Go'da emas). Birinchi marta, telefon USB orqali ulangan holda:
+
+```sh
+cd mobile && npx expo run:android --device
+cd mobile && npx expo run:ios --device
+```
+
+Keyingi safar shu yetadi: `npm start -w mobile`.
+
+## Testlar
+
+```sh
+npm test                          # shared, mobile, web
+npm run typecheck                 # mobile, web
+npm run lint -w web
+(cd server && uv run pytest)
+(cd data && uv run pytest)
+```
+
+## Kalitlar
+
+`server/`, `mobile/` va `web/` ichida `.env.example` bor. Kerak bo'lganda yonida `.env` nusxasini yarating.
+Maxfiy kalit faqat `server/.env` ga yoziladi. `.env` git'ga kirmaydi.
