@@ -39,6 +39,8 @@ type Snapshot = {
 
 const errorText = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
+const wholeSecond = () => Math.floor(Date.now() / 1000) * 1000;
+
 function duration(ms: number): string {
   const s = Math.max(0, Math.round(ms / 1000));
   const two = (n: number) => String(n).padStart(2, '0');
@@ -53,7 +55,7 @@ export default function TrackTestScreen() {
   const [error, setError] = useState<string | null>(null);
   const [noGps, setNoGps] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [now, setNow] = useState(Date.now);
+  const [now, setNow] = useState(wholeSecond);
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
   const camera = useRef<CameraRef>(null);
 
@@ -73,7 +75,7 @@ export default function TrackTestScreen() {
               ? sessionLine(session.id)
               : [],
       }));
-      setNow(Date.now());
+      setNow(wholeSecond());
       setNoGps(state === 'recording' && gpsLost());
       const failed = lastSaveError();
       if (failed) setError(failed);
@@ -107,9 +109,14 @@ export default function TrackTestScreen() {
     const timer = setInterval(() => {
       if (AppState.currentState === 'active') void refresh();
     }, 2000);
+    // Soat doim +1 dan yuradi: qiymat faqat soniya almashganda o'zgaradi, baza o'qilmaydi
+    const clock = setInterval(() => {
+      if (AppState.currentState === 'active') setNow(wholeSecond());
+    }, 250);
     return () => {
       subscription.remove();
       clearInterval(timer);
+      clearInterval(clock);
     };
   }, [recheck, refresh]);
 
