@@ -70,6 +70,14 @@ export JAVA_HOME=~/.local/jdk-17/Contents/Home ANDROID_HOME=~/Library/Android/sd
 Telefon bo'lmasa, virtual telefonni yoqing: `$ANDROID_HOME/emulator/emulator -avd hiking-test`,
 keyin pastdagi buyruqlarni `--device` siz bering.
 
+iPhone (yoki Mac'dagi virtual iPhone) uchun Xcode va CocoaPods kerak:
+
+```sh
+export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer LANG=en_US.UTF-8
+export GEM_HOME=~/.local/cocoapods RUBYOPT=-rlogger PATH=~/.local/cocoapods/bin:$PATH
+cd mobile && npx expo run:ios --configuration Release
+```
+
 Telefon ilovasi (Expo Go'da emas), telefon USB orqali ulangan holda. Ish paytida:
 
 ```sh

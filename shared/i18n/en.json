@@ -15,6 +15,7 @@
     "here": "My location",
     "fix": "Open settings",
     "error": "Error",
+    "gpsLost": "No GPS right now. Earlier points are saved.",
     "mapFailed": "The map could not be opened",
     "interrupted": "Recording was interrupted. Earlier points are saved.",
     "time": "Time",

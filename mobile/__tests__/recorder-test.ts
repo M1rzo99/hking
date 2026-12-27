@@ -107,3 +107,13 @@ test('bazaga yozish xatosi ko‘rinadi, xabarda koordinata yo‘q', async () => 
   expect(recorder.lastSaveError()).toMatch(/NOT NULL/);
   expect(recorder.lastSaveError()).not.toContain('127.08');
 });
+
+test('GPS yo‘qolsa belgilanadi, keyingi nuqta kelganda belgi o‘chadi', async () => {
+  const { recorder, db, deliver } = openApp();
+  await recorder.startRecording('ko');
+  await deliver({ data: null, error: { message: 'kCLErrorDomain Code=0' } });
+  expect(recorder.gpsLost()).toBe(true);
+  await deliver({ data: { locations: [point(1000)] }, error: null });
+  expect(recorder.gpsLost()).toBe(false);
+  expect(db.sessionStats(db.lastSession()!.id).count).toBe(1);
+});

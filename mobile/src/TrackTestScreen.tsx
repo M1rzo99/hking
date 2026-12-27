@@ -15,6 +15,7 @@ import { mapStyle } from './map/style';
 import { blocking, findProblems, fixProblem, type Problem } from './track/checks';
 import { lastSession, sessionLine, sessionStats, type Session, type Stats } from './track/db';
 import {
+  gpsLost,
   lastSaveError,
   recorderState,
   resumeRecording,
@@ -50,6 +51,7 @@ export default function TrackTestScreen() {
   const [mapRoot, setMapRoot] = useState<string | null>(null);
   const [problems, setProblems] = useState<Problem[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [noGps, setNoGps] = useState(false);
   const [busy, setBusy] = useState(false);
   const [now, setNow] = useState(Date.now);
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
@@ -72,6 +74,7 @@ export default function TrackTestScreen() {
               : [],
       }));
       setNow(Date.now());
+      setNoGps(state === 'recording' && gpsLost());
       const failed = lastSaveError();
       if (failed) setError(failed);
     } catch (cause) {
@@ -211,6 +214,7 @@ export default function TrackTestScreen() {
       </View>
 
       {error && <Text style={styles.error}>{`${text.error}: ${error}`}</Text>}
+      {noGps && <Text style={styles.note}>{text.gpsLost}</Text>}
 
       {problems.map((problem) => (
         <View key={problem} style={styles.problem}>
@@ -249,7 +253,7 @@ export default function TrackTestScreen() {
         </View>
       )}
 
-      {state === 'interrupted' && <Text style={styles.problemText}>{text.interrupted}</Text>}
+      {state === 'interrupted' && <Text style={styles.note}>{text.interrupted}</Text>}
       <View style={styles.buttons}>
         {state !== 'recording' && (
           <Button
@@ -321,6 +325,7 @@ const styles = StyleSheet.create({
   hereText: { color: c.text, fontSize: 16 },
   error: { color: c.text, backgroundColor: c.emergency, padding: 10, fontSize: 16 },
   problem: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  note: { color: c.text, fontSize: 16 },
   problemText: { flexShrink: 1, flexGrow: 1, color: c.text, fontSize: 16 },
   fix: {
     minHeight: 48,

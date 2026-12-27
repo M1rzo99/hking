@@ -8,16 +8,21 @@ import { createSession, endSession, lastSession, savePoints, type TrackPoint } f
 export const TRACK_TASK = 'track-points';
 
 let saveError: string | null = null;
+let gpsError = false;
 
 /** Oxirgi yozish xatosi. Koordinata bo'lmaydi. */
 export const lastSaveError = () => saveError;
 
+/** GPS hozir joy bermayapti. Keyingi nuqta kelishi bilan o'zi o'chadi. */
+export const gpsLost = () => gpsError;
+
 // Ilova ekransiz (fonda) uyg'onganda ham ishlashi uchun fayl yuklanishi bilan e'lon qilinadi
 TaskManager.defineTask<{ locations: TrackPoint[] }>(TRACK_TASK, async ({ data, error }) => {
   if (error) {
-    saveError = error.message;
+    gpsError = true;
     return;
   }
+  gpsError = false;
   try {
     savePoints(data.locations);
     saveError = null;
@@ -54,6 +59,7 @@ function startUpdates(locale: Locale): Promise<void> {
 }
 
 export async function startRecording(locale: Locale): Promise<void> {
+  gpsError = false;
   const id = createSession(await batteryLevel());
   try {
     await startUpdates(locale);
